@@ -66,6 +66,19 @@ Di menu **Data Jurusan**, admin dapat:
    - Database `db_ppdb_sman3` beserta data awal akan terbuat otomatis
 5. **Buka aplikasi** di `http://localhost/ppdb-sman3/`
 
+### Upload Pas Foto
+
+Siswa dapat mengunggah pas foto melalui website PPDB SMAN 3 dengan langkah berikut:
+
+1. Login menggunakan akun siswa.
+2. Lengkapi biodata dan kirim formulir pendaftaran.
+3. Buka menu **Upload Berkas**.
+4. Pilih jenis berkas **Pas Foto**, lalu pilih foto dari perangkat.
+5. Gunakan foto potret ukuran **3 × 4** dengan format **JPG, JPEG, atau PNG**. Ukuran file maksimal **2 MB**.
+6. Klik **Upload**. Foto yang berhasil diunggah akan muncul di daftar berkas.
+
+Admin dapat melihat pratinjau pas foto pada halaman detail **Verifikasi Pendaftaran**. Berkas hanya dapat dibuka oleh siswa pemilik akun atau admin melalui website.
+
 ### Akun untuk login
 
 | Role | Email | Password |
