@@ -73,12 +73,34 @@ include '../includes/header.php';
     </div></div>
     <div class="col-md-6 mb-3"><div class="card card-body">
       <h5>Berkas</h5>
-      <ul class="mb-0">
-        <?php foreach ($berkas as $b): ?>
-          <li><?= e($b['jenis_berkas']) ?> - <a href="<?= BASE_URL ?>lihat_berkas.php?id=<?= $b['id_berkas'] ?>" target="_blank">Buka</a></li>
-        <?php endforeach; ?>
-        <?php if (!$berkas): ?><li class="text-muted">Belum ada berkas.</li><?php endif; ?>
-      </ul>
+<ul class="mb-0">
+  <?php foreach ($berkas as $b): ?>
+    <li class="mb-2">
+      <?= e($b['jenis_berkas']) ?> -
+      <a href="<?= BASE_URL ?>lihat_berkas.php?id=<?= (int) $b['id_berkas'] ?>"
+         target="_blank"
+         rel="noopener">
+        Buka
+      </a>
+
+      <?php if ($b['jenis_berkas'] === 'Pas Foto'): ?>
+        <div class="mt-2">
+          <a href="<?= BASE_URL ?>lihat_berkas.php?id=<?= (int) $b['id_berkas'] ?>"
+             target="_blank"
+             rel="noopener">
+            <img src="<?= BASE_URL ?>lihat_berkas.php?id=<?= (int) $b['id_berkas'] ?>"
+                 alt="Pas foto <?= e($detail['nama_lengkap']) ?>"
+                 style="width:120px;height:160px;object-fit:cover;border:1px solid #dee2e6;border-radius:4px">
+          </a>
+        </div>
+      <?php endif; ?>
+    </li>
+  <?php endforeach; ?>
+
+  <?php if (!$berkas): ?>
+    <li class="text-muted">Belum ada berkas.</li>
+  <?php endif; ?>
+</ul>
     </div></div>
   </div>
 
