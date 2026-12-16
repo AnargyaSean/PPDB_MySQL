@@ -31,6 +31,29 @@ Aplikasi web Penerimaan Peserta Didik Baru (PPDB) untuk SMA Negeri 3 Denpasar. P
 - Laporan dengan filter dan ekspor CSV (bisa dibuka di Excel)
 - Pengaturan tahun ajaran, periode pendaftaran, dan tombol buka pengumuman
 
+## CRUD Data oleh Admin
+
+Setelah login sebagai admin, pengelolaan data tersedia melalui menu **Data Calon Siswa** dan **Data Jurusan**.
+
+### Data calon siswa
+
+Di menu **Data Calon Siswa**, admin dapat:
+
+- **Tambah (Create):** membuat akun siswa sekaligus mengisi biodata awal, seperti email, password, NISN, jenis kelamin, tanggal lahir, alamat, asal sekolah, dan nomor HP. Email harus berformat valid, password minimal 6 karakter, dan NISN harus terdiri dari 10 digit. Email dan NISN tidak boleh sudah terdaftar.
+- **Lihat dan cari (Read):** melihat daftar calon siswa beserta NISN, nama, jenis kelamin, asal sekolah, nomor HP, dan email. Data dapat dicari berdasarkan nama atau NISN.
+- **Ubah (Update):** memperbarui nama lengkap, asal sekolah, nomor HP, dan alamat melalui tombol **Ubah**.
+- **Hapus (Delete):** menghapus siswa melalui tombol **Hapus** dan konfirmasi. Akun dan biodata siswa, pendaftaran terkait, serta berkas unggahannya ikut dihapus.
+
+### Data jurusan
+
+Di menu **Data Jurusan**, admin dapat:
+
+- **Tambah (Create):** menambahkan jurusan dengan mengisi kode, nama, kuota, dan deskripsi. Kode jurusan harus unik dan kuota tidak boleh negatif.
+- **Lihat (Read):** melihat kode dan nama jurusan, kuota, serta status aktif atau nonaktif.
+- **Ubah (Update):** memperbarui kode, nama, kuota, dan deskripsi jurusan. Kode yang sudah digunakan tidak dapat dipakai kembali.
+- **Hapus (Delete):** menghapus jurusan jika belum digunakan dalam pendaftaran. Jika sudah digunakan, jurusan tidak dapat dihapus dan dapat dinonaktifkan sebagai gantinya.
+- **Aktifkan atau nonaktifkan:** mengatur ketersediaan jurusan tanpa menghapus riwayat pendaftarannya.
+
 ## Cara Menjalankan (XAMPP)
 
 1. **Pasang XAMPP** (PHP 8 ke atas).
