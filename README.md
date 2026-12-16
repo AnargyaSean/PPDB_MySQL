@@ -66,7 +66,7 @@ Di menu **Data Jurusan**, admin dapat:
    - Database `db_ppdb_sman3` beserta data awal akan terbuat otomatis
 5. **Buka aplikasi** di `http://localhost/ppdb-sman3/`
 
-### Upload Pas Foto
+## Upload Pas Foto
 
 Siswa dapat mengunggah pas foto melalui website PPDB SMAN 3 dengan langkah berikut:
 
