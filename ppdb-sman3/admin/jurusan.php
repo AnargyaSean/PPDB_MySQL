@@ -5,7 +5,15 @@ $judul = 'Data Jurusan';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     // aktifkan / nonaktifkan
-    if (isset($_POST['toggle'])) {
+        // hapus jurusan (hanya boleh kalau belum dipakai pendaftar)
+    if (isset($_POST['hapus'])) {
+        try {
+            $pdo->prepare("DELETE FROM jurusan WHERE id_jurusan = ?")->execute([(int) $_POST['hapus']]);
+            pesan('success', 'Jurusan dihapus.');
+        } catch (PDOException $ex) {
+            pesan('danger', 'Jurusan sudah dipakai pendaftar, tidak bisa dihapus. Nonaktifkan saja.');
+        }
+    } elseif (isset($_POST['toggle'])) {
         $pdo->prepare("UPDATE jurusan SET aktif = 1 - aktif WHERE id_jurusan = ?")->execute([(int) $_POST['toggle']]);
         pesan('success', 'Status jurusan diubah.');
     } else {
@@ -70,6 +78,9 @@ include '../includes/header.php';
         <a href="?edit=<?= $j['id_jurusan'] ?>" class="btn btn-sm btn-warning">Ubah</a>
         <form method="post" class="d-inline">
           <button name="toggle" value="<?= $j['id_jurusan'] ?>" class="btn btn-sm btn-outline-secondary"><?= $j['aktif'] ? 'Nonaktifkan' : 'Aktifkan' ?></button>
+        </form>
+        <form method="post" class="d-inline" onsubmit="return confirm('Hapus jurusan ini?')">
+          <button name="hapus" value="<?= $j['id_jurusan'] ?>" class="btn btn-sm btn-danger">Hapus</button>
         </form>
       </td>
     </tr>

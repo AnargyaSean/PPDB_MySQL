@@ -28,6 +28,7 @@
           <li class="nav-item"><a class="nav-link" href="<?= BASE_URL ?>admin/dashboard.php">Dashboard</a></li>
           <li class="nav-item"><a class="nav-link" href="<?= BASE_URL ?>admin/siswa.php">Data Siswa</a></li>
           <li class="nav-item"><a class="nav-link" href="<?= BASE_URL ?>admin/jurusan.php">Jurusan</a></li>
+          <li class="nav-item"><a class="nav-link" href="<?= BASE_URL ?>admin/pendaftaran.php">Pendaftaran</a></li>
           <li class="nav-item"><a class="nav-link" href="<?= BASE_URL ?>admin/verifikasi.php">Verifikasi</a></li>
           <li class="nav-item"><a class="nav-link" href="<?= BASE_URL ?>admin/seleksi.php">Seleksi</a></li>
           <li class="nav-item"><a class="nav-link" href="<?= BASE_URL ?>admin/laporan.php">Laporan</a></li>

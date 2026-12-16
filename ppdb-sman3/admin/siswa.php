@@ -15,6 +15,43 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['hapus'])) {
     exit;
 }
 
+// tambah siswa baru (akun + biodata sekaligus)
+if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['tambah'])) {
+    $nama = trim($_POST['nama']); $email = trim($_POST['email']); $pass = $_POST['password'];
+    $nisn = trim($_POST['nisn']); $jk = $_POST['jenis_kelamin'] ?? ''; $tempat = trim($_POST['tempat_lahir']);
+    $tgl = $_POST['tanggal_lahir']; $alamat = trim($_POST['alamat']); $asal = trim($_POST['asal_sekolah']); $hp = trim($_POST['no_hp']);
+
+    $error = '';
+    if ($nama == '' || $tempat == '' || $alamat == '' || $asal == '') $error = 'Semua field wajib diisi.';
+    elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) $error = 'Format email tidak valid.';
+    elseif (strlen($pass) < 6) $error = 'Password minimal 6 karakter.';
+    elseif (!preg_match('/^[0-9]{10}$/', $nisn)) $error = 'NISN harus 10 digit angka.';
+    elseif ($jk != 'L' && $jk != 'P') $error = 'Pilih jenis kelamin.';
+    elseif (!strtotime($tgl)) $error = 'Tanggal lahir tidak valid.';
+    elseif (!preg_match('/^08[0-9]{8,12}$/', $hp)) $error = 'Nomor HP tidak valid.';
+    else {
+        $c = $pdo->prepare("SELECT (SELECT COUNT(*) FROM users WHERE email = ?) + (SELECT COUNT(*) FROM siswa WHERE nisn = ?)");
+        $c->execute([$email, $nisn]);
+        if ($c->fetchColumn() > 0) $error = 'Email atau NISN sudah terdaftar.';
+    }
+
+    if ($error) {
+        pesan('danger', $error);
+        header("Location: siswa.php?tambah=1");
+        exit;
+    }
+    $pdo->beginTransaction();
+    $pdo->prepare("INSERT INTO users (nama, email, password, role) VALUES (?,?,?, 'siswa')")
+        ->execute([$nama, $email, password_hash($pass, PASSWORD_DEFAULT)]);
+    $id_user = $pdo->lastInsertId();
+    $pdo->prepare("INSERT INTO siswa (id_user, nisn, nama_lengkap, jenis_kelamin, tempat_lahir, tanggal_lahir, alamat, asal_sekolah, no_hp) VALUES (?,?,?,?,?,?,?,?,?)")
+        ->execute([$id_user, $nisn, $nama, $jk, $tempat, $tgl, $alamat, $asal, $hp]);
+    $pdo->commit();
+    pesan('success', 'Siswa baru ditambahkan.');
+    header("Location: siswa.php");
+    exit;
+}
+
 // simpan hasil edit
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['simpan'])) {
     $pdo->prepare("UPDATE siswa SET nama_lengkap=?, asal_sekolah=?, no_hp=?, alamat=? WHERE id_siswa=?")
@@ -53,9 +90,30 @@ include '../includes/header.php';
 </form>
 <?php endif; ?>
 
+<?php if (isset($_GET['tambah'])): ?>
+<form method="post" class="card card-body mb-4">
+  <h5>Tambah Siswa Baru</h5>
+  <div class="row">
+    <div class="col-md-4 mb-2"><input name="nama" class="form-control" placeholder="Nama lengkap" required></div>
+    <div class="col-md-4 mb-2"><input type="email" name="email" class="form-control" placeholder="Email" required></div>
+    <div class="col-md-4 mb-2"><input type="password" name="password" class="form-control" placeholder="Password (min. 6)" required></div>
+    <div class="col-md-4 mb-2"><input name="nisn" class="form-control" maxlength="10" placeholder="NISN (10 digit)" required></div>
+    <div class="col-md-4 mb-2"><select name="jenis_kelamin" class="form-select" required>
+      <option value="">Jenis kelamin</option><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div>
+    <div class="col-md-4 mb-2"><input name="no_hp" class="form-control" placeholder="No. HP (08...)" required></div>
+    <div class="col-md-6 mb-2"><input name="tempat_lahir" class="form-control" placeholder="Tempat lahir" required></div>
+    <div class="col-md-6 mb-2"><input type="date" name="tanggal_lahir" class="form-control" required></div>
+    <div class="col-md-6 mb-2"><input name="asal_sekolah" class="form-control" placeholder="Asal sekolah" required></div>
+    <div class="col-md-6 mb-2"><input name="alamat" class="form-control" placeholder="Alamat" required></div>
+  </div>
+  <div><button name="tambah" value="1" class="btn btn-primary">Simpan</button> <a href="siswa.php" class="btn btn-secondary">Batal</a></div>
+</form>
+<?php endif; ?>
+
 <form class="row g-2 mb-3">
   <div class="col-auto"><input name="cari" class="form-control" placeholder="Cari nama / NISN" value="<?= e($cari) ?>"></div>
   <div class="col-auto"><button class="btn btn-outline-primary">Cari</button></div>
+  <div class="col-auto"><a href="?tambah=1" class="btn btn-success">+ Tambah Siswa</a></div>
 </form>
 <div class="table-responsive">
 <table class="table bg-white">
