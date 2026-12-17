@@ -27,7 +27,7 @@ $q->execute($param);
 $data = $q->fetchAll();
 
 // ekspor CSV (bisa dibuka di Excel)
-if (isset($_GET['export'])) {
+if (($_GET['export'] ?? '') === 'csv') {
     header('Content-Type: text/csv; charset=utf-8');
     header('Content-Disposition: attachment; filename="laporan_ppdb_' . str_replace('/', '-', $ta) . '.csv"');
     $out = fopen('php://output', 'w');
@@ -67,8 +67,20 @@ include '../includes/header.php';
     <option value="">Semua status</option>
     <?php foreach (['Menunggu', 'Diverifikasi', 'Diterima', 'Ditolak'] as $st): ?><option <?= $fs == $st ? 'selected' : '' ?>><?= $st ?></option><?php endforeach; ?>
   </select></div>
-  <div class="col-md-3"><button class="btn btn-primary">Filter</button>
-    <button name="export" value="1" class="btn btn-success">Ekspor Excel (CSV)</button></div>
+ <div class="col-md-3 d-flex flex-wrap gap-2">
+  <button type="submit" class="btn btn-primary">Filter</button>
+
+  <button type="submit" name="export" value="csv" class="btn btn-success">
+    Ekspor CSV
+  </button>
+
+  <button type="submit"
+          formaction="laporan_pdf.php"
+          formmethod="get"
+          class="btn btn-danger">
+    Ekspor PDF
+  </button>
+</div>
 </form>
 
 <div class="table-responsive">
