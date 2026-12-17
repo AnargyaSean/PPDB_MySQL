@@ -31,6 +31,27 @@ Aplikasi web Penerimaan Peserta Didik Baru (PPDB) untuk SMA Negeri 3 Denpasar. P
 - Laporan dengan filter dan ekspor CSV (bisa dibuka di Excel)
 - Pengaturan tahun ajaran, periode pendaftaran, dan tombol buka pengumuman
 
+## Login Multi User Level
+
+Aplikasi menggunakan satu halaman login untuk dua level pengguna, yaitu **admin** dan **siswa**. Setelah email dan password diverifikasi, sistem membaca role dari tabel `users`, lalu mengarahkan pengguna ke dashboard yang sesuai.
+
+| Role | Dashboard | Hak akses |
+|---|---|---|
+| `admin` | `admin/dashboard.php` | Mengelola data siswa, jurusan, pendaftaran, verifikasi, seleksi, laporan, dan pengaturan. |
+| `siswa` | `siswa/dashboard.php` | Mengelola biodata dan pendaftaran, mengunggah berkas, serta melihat status dan pengumuman. |
+
+Role akun siswa ditetapkan otomatis sebagai `siswa` saat registrasi. Role tidak dipilih pada formulir login atau registrasi. Setiap halaman internal juga memeriksa role untuk membatasi akses.
+
+### Alur Login
+
+1. Pengguna memasukkan email dan password pada halaman login.
+2. Sistem mencari akun berdasarkan email dan memeriksa password.
+3. Sistem membaca role akun dari database.
+4. Admin diarahkan ke dashboard admin; siswa diarahkan ke dashboard siswa.
+5. Jika email atau password salah, sistem menampilkan pesan kesalahan.
+
+Implementasi menggunakan **PHP dan PDO** sesuai teknologi yang sudah digunakan proyek ini.
+
 ## CRUD Data oleh Admin
 
 Setelah login sebagai admin, pengelolaan data tersedia melalui menu **Data Calon Siswa** dan **Data Jurusan**.
