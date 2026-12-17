@@ -31,6 +31,18 @@ Aplikasi web Penerimaan Peserta Didik Baru (PPDB) untuk SMA Negeri 3 Denpasar. P
 - Laporan dengan filter dan ekspor CSV (bisa dibuka di Excel)
 - Pengaturan tahun ajaran, periode pendaftaran, dan tombol buka pengumuman
 
+## Cara Menjalankan (XAMPP)
+
+1. **Pasang XAMPP** (PHP 8 ke atas).
+2. **Salin folder proyek.** Ekstrak `ppdb-sman3.zip`, lalu pindahkan folder `ppdb-sman3` ke `C:\xampp\htdocs\`.
+3. **Nyalakan server.** Buka XAMPP Control Panel, klik *Start* pada **Apache** dan **MySQL**.
+4. **Import database.**
+   - Buka `http://localhost/phpmyadmin`
+   - Klik tab **Import**
+   - Pilih file `db_ppdb_sman3.sql`, lalu klik **Go**
+   - Database `db_ppdb_sman3` beserta data awal akan terbuat otomatis
+5. **Buka aplikasi** di `http://localhost/ppdb-sman3/`
+
 ## Login Multi User Level
 
 Aplikasi menggunakan satu halaman login untuk dua level pengguna, yaitu **admin** dan **siswa**. Setelah email dan password diverifikasi, sistem membaca role dari tabel `users`, lalu mengarahkan pengguna ke dashboard yang sesuai.
@@ -75,18 +87,6 @@ Di menu **Data Jurusan**, admin dapat:
 - **Hapus (Delete):** menghapus jurusan jika belum digunakan dalam pendaftaran. Jika sudah digunakan, jurusan tidak dapat dihapus dan dapat dinonaktifkan sebagai gantinya.
 - **Aktifkan atau nonaktifkan:** mengatur ketersediaan jurusan tanpa menghapus riwayat pendaftarannya.
 
-## Cara Menjalankan (XAMPP)
-
-1. **Pasang XAMPP** (PHP 8 ke atas).
-2. **Salin folder proyek.** Ekstrak `ppdb-sman3.zip`, lalu pindahkan folder `ppdb-sman3` ke `C:\xampp\htdocs\`.
-3. **Nyalakan server.** Buka XAMPP Control Panel, klik *Start* pada **Apache** dan **MySQL**.
-4. **Import database.**
-   - Buka `http://localhost/phpmyadmin`
-   - Klik tab **Import**
-   - Pilih file `db_ppdb_sman3.sql`, lalu klik **Go**
-   - Database `db_ppdb_sman3` beserta data awal akan terbuat otomatis
-5. **Buka aplikasi** di `http://localhost/ppdb-sman3/`
-
 ## Upload Pas Foto
 
 Siswa dapat mengunggah pas foto melalui website PPDB SMAN 3 dengan langkah berikut:
@@ -99,6 +99,27 @@ Siswa dapat mengunggah pas foto melalui website PPDB SMAN 3 dengan langkah berik
 6. Klik **Upload**. Foto yang berhasil diunggah akan muncul di daftar berkas.
 
 Admin dapat melihat pratinjau pas foto pada halaman detail **Verifikasi Pendaftaran**. Berkas hanya dapat dibuka oleh siswa pemilik akun atau admin melalui website.
+
+## Ekspor Laporan PDF
+
+Admin dapat mengunduh laporan pendaftaran dalam format PDF melalui menu **Laporan**.
+
+### Cara Menggunakan
+
+1. Login sebagai admin.
+2. Buka menu **Laporan**.
+3. Pilih filter pencarian, jurusan, atau status jika diperlukan.
+4. Klik **Ekspor PDF**.
+5. File laporan PDF akan terunduh sesuai filter yang dipilih.
+
+Laporan PDF memuat data pendaftar, antara lain nomor pendaftaran, nama, NISN, jenis kelamin, asal sekolah, jurusan, status, dan tanggal pendaftaran. Ringkasan jumlah pendaftar, siswa diterima, dan siswa ditolak juga ditampilkan.
+
+### Library
+
+Pembuatan PDF menggunakan **FPDF**. Library disimpan di dalam proyek pada:
+
+```text
+ppdb-sman3/libraries/fpdf/
 
 ### Akun untuk login
 
